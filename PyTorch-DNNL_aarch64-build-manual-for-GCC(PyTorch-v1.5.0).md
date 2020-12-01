@@ -1,5 +1,3 @@
-# PyTorch-DNNL_aarch64 build manual for GCC(PyTorch v1.5.0)
-
 ## Requirements
 
 Currently, PyTorch-DNNL_aarch64 support for ARMv8-A with SVE. If you run PyTorch-DNNL_aarch64 on CPUs without SVE, it will be aborted because of undefined instruction exception. 
