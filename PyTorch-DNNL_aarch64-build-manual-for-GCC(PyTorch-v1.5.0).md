@@ -58,7 +58,7 @@ USE_NATIVE_ARCH=1 python3 setup.py install
 
 ## Operation check(Resnet50)
 
-- Please read the wiki for optimization methods for FX700/FX1000.
+- Please read the Performance Tune page for FX700/FX1000 optimization methods.
 
 ### Training
 
