@@ -155,6 +155,7 @@
  $ ./checkout.sh
 
  $ cd tranformers
+ $ chmod +x prepare.sh
  $ ./prepare.sh
  $ cd ..
 ```
