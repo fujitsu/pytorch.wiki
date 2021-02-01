@@ -170,6 +170,8 @@
 
 ```
  $ cd transformers
+ $ chmod +x fj-misc/run_glue_multi_impl.sh
+ $ chmod +x fj-misc/run_language_modeling_multi_impl.sh
  $ pjsub submit_bert_lm.sh    # BERT Pre-Training
  $ pjsub submit_bert_mrpc.sh  # BERT FIne-Tuning(MRPC)
 ```
