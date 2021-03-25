@@ -79,5 +79,5 @@ $ python3 scripts/fujitsu/test_eval.py --batch 32 --itr 5 --type cpu_mkltensor
 
 ## Copyright
 
-Copyright RIKEN, Japan 2021
+Copyright RIKEN, Japan 2021<br>
 Copyright FUJITSU LIMITED 2021
