@@ -197,5 +197,5 @@
 
 ## Copyright
 
-Copyright RIKEN LIMITED 2021<br>
+Copyright RIKEN, Japan 2021<br>
 Copyright FUJITSU LIMITED 2021
