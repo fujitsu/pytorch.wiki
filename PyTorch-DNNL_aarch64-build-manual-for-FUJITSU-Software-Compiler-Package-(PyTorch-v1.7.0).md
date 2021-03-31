@@ -182,12 +182,6 @@
 
 ## Execute gemm with half-gemm automatically.
 
-### Use fujitsu_v1.7.0_for_a64fx_hgemm branch.
-
-```
- $ git checkout -b fujitsu_v1.7.0_for_a64fx_hgemm origin/fujitsu_v1.7.0_for_a64fx_hgemm
-```
-
 ### Enable function with api in python script (default:Disable)
 
 ```
