@@ -130,7 +130,7 @@
 ```
 
 ```
- $ cd ..
+ $ cd ../..
 ```
 
 ## Build for BERT
@@ -177,7 +177,42 @@
 ```
 
 ```
- $ cd ..
+ $ cd ../..
+```
+## Build for Mask RCNN
+
+```
+ $ cd mask_r_cnn_build_pack/
+```
+
+### Download
+
+```
+ $ ./checkout.sh
+ $ ./dataset.sh
+```
+
+### Environment Setting
+ Modify each batch files to suit your environment.
+
+* submit_build.sh
+* detectron2/submit_mask_r_cnn.sh
+
+### Build [Estimated time:1.5h]
+
+```
+ $ pjsub submit_build.sh
+```
+
+### Check the environment
+
+```
+ $ cd detectron2
+ $ pjsub submit_mask_r_cnn.sh
+```
+
+```
+ $ cd ../..
 ```
 
 ## Execute gemm with half-gemm automatically.
