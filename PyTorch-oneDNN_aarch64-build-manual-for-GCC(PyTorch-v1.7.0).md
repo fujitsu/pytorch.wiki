@@ -34,7 +34,7 @@ pushd third_party/ideep
 mv mkl-dnn mkl-dnn_bak
 git clone https://github.com/fujitsu/oneDNN.git mkl-dnn
 pushd mkl-dnn
-git checkout -b v2.0.0_translator_aarch64 refs/tags/v2.0.0_translator_aarch64
+git checkout -b v2.1.0L01_aarch64 refs/tags/v2.1.0L01_aarch64
 git submodule update --init --recursive
 mkdir -p src/cpu/aarch64/xbyak_translator_aarch64/translator/third_party/build_xed_aarch64
 pushd src/cpu/aarch64/xbyak_translator_aarch64/translator/third_party/build_xed_aarch64
