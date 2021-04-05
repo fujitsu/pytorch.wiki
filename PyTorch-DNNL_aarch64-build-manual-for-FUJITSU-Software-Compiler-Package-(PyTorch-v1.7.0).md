@@ -184,7 +184,7 @@ for FX1000
 ```
  $ ./checkout.sh
 
- $ cd tranformers
+ $ cd transformers
  $ chmod +x prepare.sh
  $ ./prepare.sh
  $ cd ..
