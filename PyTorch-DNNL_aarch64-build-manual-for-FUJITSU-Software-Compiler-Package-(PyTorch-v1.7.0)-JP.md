@@ -202,40 +202,43 @@ scp, ftp, 共有ディレクトリ使用、など、システムに応じた方�
 
 #### 3.3-A. PyTorch本体をビルドする
 
-数字で始まるスクリプトを順次実行していきます。
+`submit_build.sh` を実行してください。
+注意: `submit_build.sh` は環境変数の設定が入っていて、それは実際にビルドを行うスクリプトが参照します。
+数字で始まるスクリプトを直接実行しても正しく構築できません。
+
 
 以下の例は対話型シェルでインストールする場合の例です。コメントの後ろにおおよその所要時間を示してあります (FX700 2.0GHz 48core の実測結果)。    
 ジョブ制御システムを使用する場合は、お使いのジョブ制御システムの構文に従いスクリプトを修正してジョブを投入してください。
 
 ```sh
-  $ pwd
-  /home/user/pytorch/scripts/fujitsu       # $PREFIX
+$ pwd
+/home/user/pytorch/scripts/fujitsu       # $PREFIX
 
-  $ bash submit_build.sh                  # FX700で約70分
+$ bash submit_build.sh                   # FX700で約70分
 ```
 
-正しくビルドできたかどうかの確認に、resnet50 を実行してください。
-以下に構築方法と実行確認方法を示します。
+正しくビルドできたかどうかの確認に、resnet50 を実行してください。  
+以下に実行確認方法を示します。  
 実行確認は学習1ステップの実行速度で行いますが、
 深層学習モデルの実行速度は10~20%のくらいの変動があるため、
-本書に記載した実行速度を目安に、おおよそその範囲にあれば正しく構築できていると判断できます。
+本書に記載した実行速度を目安に、おおよそその範囲にあれば正しく構築できていると判断できます。  
 また、サンプルモデルの設定は必ずしも最速になっているわけではないことに留意してください。
 
-  ```sh
-  $ pwd
-  /home/user/pytorch/scripts/fujitsu       # $PREFIX
+```sh
+$ pwd
+/home/user/pytorch/scripts/fujitsu      # $PREFIX
 
-  $ bash submit_train.sh                  # 動作確認 (1ノード, 1プロセス、48コア, ダミーデータ) (2分)
-  $ bash submit_val.sh                    # 動作確認 (1ノード, 1プロセス、48コア, ダミーデータ) (4分)
-  $ bash submit_train_multi.sh            # 動作確認 (1ノード, 1プロセス、12コア/プロセス, ダミーデータ) (4分)
-  $ bash submit_val_multi.sh              # 動作確認 (1ノード, 4プロセス、12コア/プロセス, ダミーデータ) (3分)
-  ```
+$ bash submit_train.sh                  # 動作確認 (1ノード, 1プロセス、48コア, ダミーデータ) (2分)
+$ bash submit_val.sh                    # 動作確認 (1ノード, 1プロセス、48コア, ダミーデータ) (4分)
+$ bash submit_train_multi.sh            # 動作確認 (1ノード, 1プロセス、12コア/プロセス, ダミーデータ) (4分)
+$ bash submit_val_multi.sh              # 動作確認 (1ノード, 4プロセス、12コア/プロセス, ダミーデータ) (3分)
+```
 
 `submit_train.sh`, `submit_val.sh` では1ステップの実行時間(それぞれ学習と推論)が出力されます。
 以下は FX700 (2.0GHz) の `submit_train.sh` の出力例です。1ステップ2.5秒前後なら正常です。
 
   ```
-  bash submit_train.sh
+  $ bash submit_train.sh
   >> script option: Namespace(batch=256, itr=20, lr=0.001, momentum=0.9, trace=False, type='cpu_mkltensor', weight_decay=0.0)
   ## Start Training
   [    1] loss: 7.326 time: 2.982 s
@@ -254,24 +257,22 @@ scp, ftp, 共有ディレクトリ使用、など、システムに応じた方�
 `submit_val.sh` は2つのパラメータを実行します。1ステップの走行時間は、
 512バッチで1.5秒前後、1024バッチで3秒前後になります。
 
-
-
 `submit_train_multi.sh`, `submit_val_multi.sh` は4プロセスでデータ並列学習と推論を実行します。
 1プロセスのテストで使用しているモデルとは別のモデルを、異なるパラメーで実行しています。
 以下は FX700 (2.0GHz) の `submit_train_multi.sh` の出力例です。
 4プロセス合計で100img/sec以上の値が出ていれば正しく構築できています。
 
-  ```
-    (省略)
-  Running benchmark...
-  Iter #0: 26.8 img/sec per CPU             # この値は、rank0 プロセスの値
-  Iter #1: 26.8 img/sec per CPU
-  Iter #2: 26.9 img/sec per CPU
-  Iter #3: 26.9 img/sec per CPU
-  Iter #4: 26.9 img/sec per CPU
-  Img/sec per CPU: 26.9 +-0.1
-  Total img/sec on 4 CPU(s): 107.4 +-0.2    # この値は4プロセスの合計値
-  ```
+```
+  (省略)
+Running benchmark...
+Iter #0: 26.8 img/sec per CPU             # この値は、rank0 プロセスの値
+Iter #1: 26.8 img/sec per CPU
+Iter #2: 26.9 img/sec per CPU
+Iter #3: 26.9 img/sec per CPU
+Iter #4: 26.9 img/sec per CPU
+Img/sec per CPU: 26.9 +-0.1
+Total img/sec on 4 CPU(s): 107.4 +-0.2    # この値は4プロセスの合計値
+```
 
 `submit_val_multi.sh` は4並列で推論を行いますが、
 推論の場合、各プロセスは非同期で実行を進めていくため、
@@ -448,18 +449,18 @@ error: Could not find suitable distribution for Requirement.parse('matplotlib>=2
 ```
 
 インストール対象システムに `git` がインストールされていないと、このエラーが出ます。  
-(matplotlib は `checkout.sh` でダウンロード済)
+(matplotlib は `checkout.sh` でダウンロード済だが、インストール時に`git`で自分のバージョンを得ようとするため)
 
 インストール対象システムに `git` をインストールしてください。
 
 ## 5. ソフトウェア版数一覧
 
-|ソフトウェア名|版数)リリース日)|ライセンス形態|備考|
+|ソフトウェア名|版数|ライセンス形態|備考|
 |-|-|-|-|
-|Python|3.8.2|GPL| |
-|PyTorch|1.7.0a0+af84b7e|BSD-3| |
-|oneDNN|v2.1.0L01_aarch64| |
-|Horovod|0.20.3|Apache 2.0 |
+| Python  | 3.8.2             | GPL        | |
+| PyTorch | 1.7.0a0+af84b7e   | BSD-3      | |
+| oneDNN  | v2.1.0L01_aarch64 |            | |
+| Horovod | 0.20.3            | Apache 2.0 | |
 
 ### pip3 list
 
