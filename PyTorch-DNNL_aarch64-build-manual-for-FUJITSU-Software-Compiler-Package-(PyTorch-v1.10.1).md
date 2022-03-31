@@ -47,7 +47,6 @@ The following terms and abbreviations are used in this manual.
   |Sample Model OpenNMT|5GB|
   |Sample Model BERT|1GB|
   |Sample Model Mask R-CNN|26GB|
-  |-|-|
   |Total|35GB|
 
 The download directory is under the PyTorch source directory.
