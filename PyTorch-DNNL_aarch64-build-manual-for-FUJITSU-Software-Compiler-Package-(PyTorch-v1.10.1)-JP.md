@@ -358,7 +358,7 @@ $ bash run1node.sh                                        # 実行 (1ノード, 
 ```
 
 FX700(2.0GHz)の場合、
-run1proc.sh`だと2600 tok/s程度、
+`run1proc.sh` だと2600 tok/s程度、
 `run1node.sh` だと4400 tok/s程度なら正しく動作しています。
 
 #### BERT
@@ -410,7 +410,7 @@ $ bash run1node.sh                                        # 実行 (1ノード, 
 ```
 
 FX700(2.0GHz)の場合、
-run1proc.sh`だと2.6 batch/s程度、
+`run1proc.sh` だと2.6 batch/s程度、
 `run1node.sh` だと4.5 batch/s程度なら正しく動作しています。
 
 #### Mask R-CNN
