@@ -51,7 +51,6 @@ PyTorch のビルド手順は、
   |サンプルモデルOpenNMT|5GB|
   |サンプルモデルBERT|1GB|
   |サンプルモデルMask R-CNN|26GB|
-  |-|-|
   |合計|35GB|
 
 なお、ダウンロード先のディレクトリはPyTorchのソースディレクトリ配下になります。
@@ -152,6 +151,7 @@ env.src は構築方法やディレクトリを指示するための設定ファ
   |`fjenv_use_venv` | true | true だと VENVを使う | 設定なしは動作未検証です |
   |`fjenv_use_fcc` | true | true だと FCCを使う | 設定なしは動作未検証です |
   |`fjenv_offline_install` | false | true だとオフラインインストールを行う | |
+
   なお、これらのフラグは'env.src'でシェル変数として定義されていますが、
   'env.src' 外で環境変数として設定することもできます。
   その場合、環境変数の設定が 'env.src' の設定よりも優先されます。
