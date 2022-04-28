@@ -114,7 +114,7 @@ The behavior can be altered on a process basis, but PyTorch doesn't do this, whi
 
 For PyTorch optimized to FX1000/700, handling subnormal numbers is same as the OSS version.
 The instructions and notes for the change will be explained in
-[3.3-A](#33-A-Building) and [4.](#4-Troubleshooting).
+[3.3-A](#33-A-Build-PyTorch) and [4.](#4-Troubleshooting).
 
 ## 3. Installation procedure
 
@@ -266,7 +266,7 @@ Change the default behavior of operaiotns involving subnormal number to flush-to
   139 # 'setup.py' in PyTorch ensures that CFLAGS is used for both C and C++ compiler,
   140 # but just in case...
   141 CFLAGS=-O3 CXXFLAGS=-O3 python3 setup.py build -j $MAX_JOBS install
-	   Å´
+	   ¬Å¬´
   141 CFLAGS=-Kfast python3 setup.py build -j $MAX_JOBS install
 ```
 
