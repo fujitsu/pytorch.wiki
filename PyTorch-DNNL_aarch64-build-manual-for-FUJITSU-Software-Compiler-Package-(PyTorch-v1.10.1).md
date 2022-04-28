@@ -106,6 +106,16 @@ $ export https_proxy=https://user:pass@proxy_url:port
   
 Note: curl, wget, git, and pip3 recognize the above environment variables, so edit of rc or .gitconfig is unnecessary.
 
+### 2.5. Handling of Subnormal Number in PyTorch
+
+On both Intel x86 and A64FX,
+arithmetic of Subnormal number is calculated correctly as it is defined in IEEE-754, which is default, or flush to zero for performance reason.
+The behavior can be altered on a process basis, but PyTorch doesn't do this, which may cause training or inference speed significant slower, possibly 10 to 100 times than what would normally be expected, depending on the calculation and input data.
+
+For PyTorch optimized to FX1000/700, handling subnormal numbers is same as the OSS version.
+The instructions and notes for the change will be explained in
+[3.3-A](#33-A-Building) and [4.](#4-Troubleshooting).
+
 ## 3. Installation procedure
 
 The general installation flow is as follows:
@@ -247,6 +257,17 @@ $ bash 5_pytorch.sh       [option]        # Build PyTorch (45 min.)
 $ bash 6_vision.sh        [option]        # Build TorchVision (15 min.)
 $ bash 7_horovod.sh       [option]        # Build Horovod (10 min.)
 $ bash 8_libtcmalloc.sh   [option]        # Install tcmalloc (< 1 min.)
+```
+
+Change the default behavior of operaiotns involving subnormal number to flush-to-zero: Change line 141 of `5_pytorch.sh` as follows.  
+** Note: The change is effective from `import pytorch` until the process is terminated; it also affects other python modules than pytorch (e.g. NumPy). **
+
+```
+  139 # 'setup.py' in PyTorch ensures that CFLAGS is used for both C and C++ compiler,
+  140 # but just in case...
+  141 CFLAGS=-O3 CXXFLAGS=-O3 python3 setup.py build -j $MAX_JOBS install
+	   «
+  141 CFLAGS=-Kfast python3 setup.py build -j $MAX_JOBS install
 ```
 
 To verify the build, run Resnet50.
@@ -460,6 +481,17 @@ In this case, please do one of the following 1 or 2.
 
 1. Download everything first, then build it.
 1. Separate the download directory and build directory
+
+### It takes long time for a step in training, or training time varies depending on the input.
+
+Possibly calculations invoving subnomal numbers have occuured.
+
+In PyTorch, handling of subnormal number is altered by ['torch.set_flush_denormal(True)'](https://pytorch.org/docs/stable/generated/torch.set_flush_denormal.html).
+
+This affects the behavior of the python process being ran, until the process is terminated.
+Note that it also affects to modules other than PyTorch (e.g. NumPy).
+
+you can revert to the correct calculation mode by ['torch.set_flush_denormal(False)'](https://pytorch.org/docs/stable/generated/torch.set_flush_denormal.html).
 
 ## 5. List of Software Version
 
