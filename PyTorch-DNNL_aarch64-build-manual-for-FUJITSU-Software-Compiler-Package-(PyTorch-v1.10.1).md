@@ -260,13 +260,14 @@ $ bash 8_libtcmalloc.sh   [option]        # Install tcmalloc (< 1 min.)
 ```
 
 Change the default behavior of operaiotns involving subnormal number to flush-to-zero: Change line 141 of `5_pytorch.sh` as follows.  
-** Note: The change is effective from `import pytorch` until the process is terminated; it also affects other python modules than pytorch (e.g. NumPy). **
+**Note: The change is effective from `import pytorch` until the process is terminated; it also affects other python modules than pytorch (e.g. NumPy).**
 
 ```
   139 # 'setup.py' in PyTorch ensures that CFLAGS is used for both C and C++ compiler,
   140 # but just in case...
   141 CFLAGS=-O3 CXXFLAGS=-O3 python3 setup.py build -j $MAX_JOBS install
-	   «
+	   |
+           V
   141 CFLAGS=-Kfast python3 setup.py build -j $MAX_JOBS install
 ```
 
