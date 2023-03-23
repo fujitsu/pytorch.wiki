@@ -117,7 +117,7 @@ The behavior can be altered on a process basis, but PyTorch doesn't do this, whi
 
 For PyTorch optimized to FX1000/700, handling subnormal numbers is same as the OSS version.
 The instructions and notes for the change will be explained in
-[3.3-A](#33-A-Build-PyTorch).
+[3.3-A](#33-A-Build-PyTorch) and [4.](#4-Troubleshooting).
 
 ## 3. Installation procedure
 
@@ -486,6 +486,17 @@ In this case, please do one of the following 1 or 2.
 1. Download everything first, then build it.
 1. Separate the download directory and build directory
 
+### It takes long time for a step in training, or training time varies depending on the input.
+
+Possibly calculations invoving subnomal numbers have occuured.
+
+In PyTorch, handling of subnormal number is altered by ['torch.set_flush_denormal(True)'](https://pytorch.org/docs/stable/generated/torch.set_flush_denormal.html).
+
+This affects the behavior of the python process being ran, until the process is terminated.
+Note that it also affects to modules other than PyTorch (e.g. NumPy).
+
+you can revert to the correct calculation mode by ['torch.set_flush_denormal(False)'](https://pytorch.org/docs/stable/generated/torch.set_flush_denormal.html).
+
 ### It takes long time for OpenNMT.
 
 When OpenNMT run in process-thread parallel with OMP_WAIT_POLICY=active, more threads than physical cores in a node may start up in the running state.
@@ -498,7 +509,7 @@ In this case, run without OMP_WAIT_POLICY=active.
 |-|-|-|-|
 |Python|3.9.x (2021/10/4 or thereafter)|GPL|'x' depends on the installation date (use the latest commit in the branch 3.9) |
 |PyTorch|1.13.1 (2022/12/8) |BSD-3| |
-|oneDNN|v2.7.0 (2022/7/20) |Apache 2.0| |
+|oneDNN|v2.7.0 (2022/7/20) |Apache 2.0|Use same version as TensorFlow (PyTorch v1.13.1 uses oneDNN v2.6)  |
 |Horovod|0.26.1 (2022/10/14) |Apache 2.0 | |
 |NumPy|1.22.x (2021/12/30 or thereafter)|BSD-3 |'x' depends on the installation date (use the latest commit in the branch 1.22) |
 |SciPy|1.7.x (2021/6/19 or thereafter)|BSD-3 |'x' depends on the installation date (use the latest commit in the branch 1.7) |
