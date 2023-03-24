@@ -467,7 +467,7 @@ The average speed shown is for the profile interval. (Default is from the 10th t
 ```
 
 For FX1000 (2.0 GHz: using "freq=2000"),
-the expected result of `run1proc.sh` is about 0.8 image/s,
+the expected result of `run1proc.sh` is about 0.79 image/s,
 and the expected result of `run1node.sh` is about 1.2 image/s.
 
 ## 4. Troubleshooting

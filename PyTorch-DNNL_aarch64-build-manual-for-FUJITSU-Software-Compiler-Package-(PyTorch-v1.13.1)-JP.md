@@ -469,7 +469,7 @@ $ bash run1node.sh                                        # 実行 (1ノード, 2プロ
 ```
 
 FX1000(2.0GHz:"freq=2000"指定)の場合、
-`run1proc.sh` だと0.8 image/s 程度、
+`run1proc.sh` だと0.79 image/s 程度、
 `run1node.sh` だと1.2 image/s程度なら正しく動作しています。
 
 ## 4. トラブルシューティング
