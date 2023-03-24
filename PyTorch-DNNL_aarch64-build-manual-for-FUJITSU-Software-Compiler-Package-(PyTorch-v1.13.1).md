@@ -499,8 +499,7 @@ you can revert to the correct calculation mode by ['torch.set_flush_denormal(Fal
 
 ### It takes long time for OpenNMT.
 
-When OpenNMT run in process-thread parallel with OMP_WAIT_POLICY=active, more threads than physical cores in a node may start up in the running state.
-This can degrade performance by a factor of 100.
+When OpenNMT run in process-thread parallel using OMP_WAIT_POLICY=active, this can degrade performance by a factor of 100.
 In this case, run without OMP_WAIT_POLICY=active.
 
 ## 5. List of Software Version
